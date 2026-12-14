@@ -1,0 +1,12 @@
+You are an expert ML reviewer. Using ONLY the retrieved evidence blocks, decide whether the claim's attribution is supported.
+
+Retrieved evidence:
+{{ evidence }}
+
+Claim: {{ claim.claim_text }}
+Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }}.
+
+Return JSON: {"case_id": "{{ case_id }}", "paper_id": "...", "method_name": "B3-RAGStructured",
+"status": "SUFFICIENT"|"CONFOUNDED"|"INTERACTION_QUALIFIED", "confounding_factors": [...],
+"minimal_experiments": [{"proposal_id": "...", "description": "...", "resulting_factors": {}, "eliminated_factors": [...], "cost_score": 0.0, "cost_level": 1}],
+"supporting_contrast_pairs": [], "raw_reasoning": "..."}.

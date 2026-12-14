@@ -1,0 +1,13 @@
+You are an expert ML reviewer. Decide whether the experiments in the paper support the author's attribution claim.
+
+Paper:
+{{ paper_text }}
+
+Claim: {{ claim.claim_text }}
+Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }}.
+
+Return JSON: {"case_id": "{{ case_id }}", "paper_id": "...", "method_name": "B2-DirectLLM",
+"status": "SUFFICIENT"|"CONFOUNDED"|"INTERACTION_QUALIFIED", "confounding_factors": [canonical factor names],
+"minimal_experiments": [{"proposal_id": "...", "description": "...", "resulting_factors": {factor: value}, "eliminated_factors": [...],
+"cost_score": float, "cost_level": 1|2|3}], "supporting_contrast_pairs": [[run_a, run_b]], "raw_reasoning": "..."}.
+If the paper (including appendix) already contains a controlled comparison, answer SUFFICIENT and do not request new experiments.

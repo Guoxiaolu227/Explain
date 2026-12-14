@@ -1,0 +1,17 @@
+You extract the experimental conditions of every run in a machine-learning paper.
+
+Paper (all sections, tables and appendix):
+{{ paper_text }}
+
+Author claim under audit:
+- text: {{ claim.claim_text }}
+- target factor: {{ claim.target_factor }}  (treatment = "{{ claim.claimed_treatment_value }}", control = "{{ claim.baseline_control_value }}")
+- metric: {{ claim.metric_name }} (higher_is_better={{ claim.higher_is_better }})
+
+Return JSON matching this schema: {"paper_id": str, "claim": <the claim object above, unchanged>, "runs": [ExperimentRun]}.
+Each ExperimentRun: run_id (e.g. "Table1_Row2"), method_label, table_id, is_appendix, metrics {name: float},
+factors {factor_name: {factor_name, category, value, source_span{section_id, locator, quote, is_appendix, source_type},
+is_table_explicit, is_context_factor}}.
+Rules: include conditions stated only in prose (data size, epochs, number of candidates/selection budget, protocol) with
+is_table_explicit=false; include the target factor itself; always quote the supporting text in source_span.quote.
+Allowed categories: inference_protocol, eval_metric, method_component, hyperparam, train_budget, data_scale, model_scale, other.

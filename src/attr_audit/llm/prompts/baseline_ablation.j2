@@ -1,0 +1,12 @@
+You are a peer reviewer. Given the full paper, list the missing ablation experiments needed to support the main claim.
+
+Paper:
+{{ paper_text }}
+
+Claim: {{ claim.claim_text }}
+
+Return JSON: {"case_id": "{{ case_id }}", "paper_id": "...", "method_name": "B4-AblationBenchStyle",
+"status": "CONFOUNDED" if you propose at least one missing ablation, otherwise "SUFFICIENT",
+"confounding_factors": [factors your ablations isolate],
+"minimal_experiments": [{"proposal_id": "...", "description": "...", "resulting_factors": {}, "eliminated_factors": [...], "cost_score": 0.0, "cost_level": 1}],
+"raw_reasoning": "..."}.
