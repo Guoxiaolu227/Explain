@@ -29,7 +29,7 @@ def _defect_block(pairs) -> dict[str, Any]:
 
 
 def evaluate_predictions(instances: list[BenchmarkInstance], verdicts: list[AuditVerdict],
-                         taxonomy: FactorTaxonomy) -> dict[str, Any]:
+                         taxonomy: FactorTaxonomy, lenient: bool = False) -> dict[str, Any]:
     vmap = {v.case_id: v for v in verdicts}
     pairs = [(i, vmap[i.case_id]) for i in instances if i.case_id in vmap]
     out: dict[str, Any] = {"n_cases": len(pairs)}
@@ -48,7 +48,8 @@ def evaluate_predictions(instances: list[BenchmarkInstance], verdicts: list[Audi
         elim_ok = False
         if v.minimal_experiments and inst.gold_factor_matrix is not None:
             top = v.minimal_experiments[0]
-            top_valid, _ = is_discriminative_proposal(top, inst.gold_factor_matrix, list(gold), taxonomy)
+            top_valid, _ = is_discriminative_proposal(top, inst.gold_factor_matrix, list(gold), taxonomy,
+                                                       lenient=lenient)
             elim = {taxonomy.normalize_factor(f) for f in top.eliminated_factors}
             exp = {taxonomy.normalize_factor(f) for f in (inst.hidden_oracle.expected_discriminative_factors
                                                          if inst.hidden_oracle else [])}

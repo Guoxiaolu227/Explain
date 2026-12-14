@@ -1,12 +1,24 @@
-You are an expert ML reviewer. Using ONLY the retrieved evidence blocks, decide whether the claim's attribution is supported.
+You are an expert ML peer reviewer. Using ONLY the retrieved evidence blocks below, decide whether the claim's attribution to the target factor is supported by the paper's experiments.
 
-Retrieved evidence:
+Retrieved evidence (table rows are listed as "- <row_id>: cells | metrics"):
 {{ evidence }}
 
 Claim: {{ claim.claim_text }}
-Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }}.
+Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }} (higher_is_better={{ claim.higher_is_better }}).
 
-Return JSON: {"case_id": "{{ case_id }}", "paper_id": "...", "method_name": "B3-RAGStructured",
-"status": "SUFFICIENT"|"CONFOUNDED"|"INTERACTION_QUALIFIED", "confounding_factors": [...],
-"minimal_experiments": [{"proposal_id": "...", "description": "...", "resulting_factors": {}, "eliminated_factors": [...], "cost_score": 0.0, "cost_level": 1}],
-"supporting_contrast_pairs": [], "raw_reasoning": "..."}.
+Canonical factor names (use these in confounding_factors / eliminated_factors when applicable):
+{{ taxonomy_guide }}
+
+Definitions:
+- SUFFICIENT: the evidence contains a controlled comparison that differs ONLY in the target factor.
+- INTERACTION_QUALIFIED: controlled comparisons exist but the effect changes direction across settings and the authors discuss it.
+- CONFOUNDED: no such controlled comparison; other factors co-vary with the target factor.
+
+Return ONE JSON object: {"case_id": "{{ case_id }}", "paper_id": "", "method_name": "B3-RAGStructured",
+"status": "SUFFICIENT"|"CONFOUNDED"|"INTERACTION_QUALIFIED",
+"confounding_factors": [canonical names; empty unless CONFOUNDED],
+"supporting_contrast_pairs": [[row_id_a, row_id_b]],
+"minimal_experiments": [ {"proposal_id": "P1", "description": str, "base_run_id": <existing row_id>,
+    "target_factor_value": <target value of the new run>, "interventions": {factor: new value},
+    "resulting_factors": {factor: value for the FULL new run, incl. target factor}, "eliminated_factors": [factors]} ],
+"raw_reasoning": "short explanation"}.

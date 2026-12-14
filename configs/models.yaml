@@ -4,6 +4,12 @@ default:
   temperature: 0.0
   max_retries: 3
   cache_dir: .cache/llm   # override with ATTR_AUDIT_CACHE_DIR
+deepseek:
+  provider: openai_compatible
+  model: deepseek-flash
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.0
 mock:
   provider: mock
   model: mock

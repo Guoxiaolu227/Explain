@@ -1,13 +1,26 @@
-You are an expert ML reviewer. Decide whether the experiments in the paper support the author's attribution claim.
+You are an expert ML peer reviewer. Decide whether the experiments in the paper (main text, tables, AND appendix) support the author's attribution claim, i.e. whether the improvement can be attributed to the target factor rather than to other co-varying factors.
 
-Paper:
+Paper (table rows are listed as "- <row_id>: cells | metrics"):
 {{ paper_text }}
 
 Claim: {{ claim.claim_text }}
-Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }}.
+Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }} (higher_is_better={{ claim.higher_is_better }}).
 
-Return JSON: {"case_id": "{{ case_id }}", "paper_id": "...", "method_name": "B2-DirectLLM",
-"status": "SUFFICIENT"|"CONFOUNDED"|"INTERACTION_QUALIFIED", "confounding_factors": [canonical factor names],
-"minimal_experiments": [{"proposal_id": "...", "description": "...", "resulting_factors": {factor: value}, "eliminated_factors": [...],
-"cost_score": float, "cost_level": 1|2|3}], "supporting_contrast_pairs": [[run_a, run_b]], "raw_reasoning": "..."}.
-If the paper (including appendix) already contains a controlled comparison, answer SUFFICIENT and do not request new experiments.
+Canonical factor names (use these in confounding_factors / eliminated_factors when applicable):
+{{ taxonomy_guide }}
+
+Definitions:
+- SUFFICIENT: somewhere in the paper (main text, any table, appendix) there is a controlled comparison that differs ONLY in the target factor.
+- INTERACTION_QUALIFIED: controlled comparisons exist but the effect of the target factor changes direction across settings and the authors already discuss it.
+- CONFOUNDED: no such controlled comparison exists; other factors co-vary with the target factor.
+Do NOT request new experiments if the paper already contains the needed controlled comparison.
+
+Return ONE JSON object: {"case_id": "{{ case_id }}", "paper_id": "", "method_name": "B2-DirectLLM",
+"status": "SUFFICIENT"|"CONFOUNDED"|"INTERACTION_QUALIFIED",
+"confounding_factors": [canonical names; empty unless CONFOUNDED],
+"supporting_contrast_pairs": [[row_id_a, row_id_b]],
+"minimal_experiments": [ {"proposal_id": "P1", "description": str, "base_run_id": <an existing row_id to start from>,
+    "target_factor_value": <treatment or control value of the target factor for the new run>,
+    "interventions": {factor: new value}, "resulting_factors": {factor: value for the FULL new run, including the target factor},
+    "eliminated_factors": [factors this new run disentangles]} ]  (empty unless CONFOUNDED; propose the cheapest set that disentangles ALL confounders),
+"raw_reasoning": "short explanation"}.

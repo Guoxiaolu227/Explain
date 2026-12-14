@@ -16,7 +16,8 @@ REGISTRY_HEADER = ["timestamp", "run_id", "dataset_name", "is_sanity_dryrun", "m
 
 def write_run(run_name: str, dataset_name: str, config: dict[str, Any],
               verdicts_by_method: dict[str, list], summaries: dict[str, dict], killswitch: dict[str, Any],
-              runs_root: Path | None = None, registry_path: Path | None = None, notes: str = "") -> Path:
+              runs_root: Path | None = None, registry_path: Path | None = None, notes: str = "",
+              extra: dict[str, Any] | None = None) -> Path:
     runs_root = runs_root or REPO_ROOT / "runs"
     registry_path = registry_path or REPO_ROOT / "worklogs" / "experiment_registry.csv"
     now = datetime.now()
@@ -30,7 +31,8 @@ def write_run(run_name: str, dataset_name: str, config: dict[str, Any],
             for v in vs:
                 f.write(json.dumps({"method": m, "verdict": json.loads(v.model_dump_json())}, ensure_ascii=False) + "\n")
     (run_dir / "metrics_summary.json").write_text(
-        json.dumps({"summaries": summaries, "killswitch": killswitch}, ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps({"summaries": summaries, "killswitch": killswitch, "extra": extra or {}},
+                   ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"# Kill-switch report: {run_id}", "",
              f"- dataset: `{dataset_name}`", f"- n_cases: {killswitch['n_cases']}",
              f"- is_sanity_dryrun: **{killswitch['is_sanity_dryrun']}**", f"- status: **{killswitch['status']}**", ""]

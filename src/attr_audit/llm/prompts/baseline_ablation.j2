@@ -1,12 +1,18 @@
-You are a peer reviewer. Given the full paper, list the missing ablation experiments needed to support the main claim.
+You are a peer reviewer. Given the full paper, list the missing ablation / control experiments that the main claim needs in order to be properly supported. If the paper already contains all needed ablations, list none.
 
-Paper:
+Paper (table rows are listed as "- <row_id>: cells | metrics"):
 {{ paper_text }}
 
 Claim: {{ claim.claim_text }}
+Target factor: {{ claim.target_factor }} ("{{ claim.claimed_treatment_value }}" vs "{{ claim.baseline_control_value }}"), metric {{ claim.metric_name }}.
 
-Return JSON: {"case_id": "{{ case_id }}", "paper_id": "...", "method_name": "B4-AblationBenchStyle",
-"status": "CONFOUNDED" if you propose at least one missing ablation, otherwise "SUFFICIENT",
-"confounding_factors": [factors your ablations isolate],
-"minimal_experiments": [{"proposal_id": "...", "description": "...", "resulting_factors": {}, "eliminated_factors": [...], "cost_score": 0.0, "cost_level": 1}],
-"raw_reasoning": "..."}.
+Canonical factor names (use these in confounding_factors / eliminated_factors when applicable):
+{{ taxonomy_guide }}
+
+Return ONE JSON object: {"case_id": "{{ case_id }}", "paper_id": "", "method_name": "B4-AblationBenchStyle",
+"status": "CONFOUNDED" if you propose at least one missing experiment, otherwise "SUFFICIENT",
+"confounding_factors": [factors your proposed experiments isolate],
+"minimal_experiments": [ {"proposal_id": "P1", "description": str, "base_run_id": <existing row_id>,
+    "target_factor_value": <target value of the new run>, "interventions": {factor: new value},
+    "resulting_factors": {factor: value for the FULL new run, incl. target factor}, "eliminated_factors": [factors]} ],
+"raw_reasoning": "short explanation"}.

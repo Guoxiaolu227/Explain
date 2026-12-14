@@ -5,6 +5,7 @@ from .attribution import (
     ExperimentRun,
     ClaimSpec,
     FactorConditionMatrix,
+    ExtractedRunsPayload,
 )
 from .verdict import (
     AttributionStatus,
@@ -17,7 +18,7 @@ from .verdict import (
 
 __all__ = [
     "EvidenceSpan", "TableRow", "TableObj", "SectionObj", "ParsedPaper",
-    "FactorCategory", "FactorValue", "ExperimentRun", "ClaimSpec", "FactorConditionMatrix",
+    "FactorCategory", "FactorValue", "ExperimentRun", "ClaimSpec", "FactorConditionMatrix", "ExtractedRunsPayload",
     "AttributionStatus", "CompetingHypothesis", "ControlProposal", "AuditVerdict",
     "HiddenOracleOutcome", "BenchmarkInstance",
 ]

@@ -1,17 +1,29 @@
-You extract the experimental conditions of every run in a machine-learning paper.
+You extract the experimental conditions of every run reported in a machine-learning paper.
 
-Paper (all sections, tables and appendix):
+Paper (all sections, tables and appendix; table rows are listed as "- <row_id>: cells | metrics"):
 {{ paper_text }}
 
 Author claim under audit:
 - text: {{ claim.claim_text }}
-- target factor: {{ claim.target_factor }}  (treatment = "{{ claim.claimed_treatment_value }}", control = "{{ claim.baseline_control_value }}")
+- target factor: {{ claim.target_factor }}  (treatment value = "{{ claim.claimed_treatment_value }}", control value = "{{ claim.baseline_control_value }}")
 - metric: {{ claim.metric_name }} (higher_is_better={{ claim.higher_is_better }})
 
-Return JSON matching this schema: {"paper_id": str, "claim": <the claim object above, unchanged>, "runs": [ExperimentRun]}.
-Each ExperimentRun: run_id (e.g. "Table1_Row2"), method_label, table_id, is_appendix, metrics {name: float},
-factors {factor_name: {factor_name, category, value, source_span{section_id, locator, quote, is_appendix, source_type},
-is_table_explicit, is_context_factor}}.
-Rules: include conditions stated only in prose (data size, epochs, number of candidates/selection budget, protocol) with
-is_table_explicit=false; include the target factor itself; always quote the supporting text in source_span.quote.
-Allowed categories: inference_protocol, eval_metric, method_component, hyperparam, train_budget, data_scale, model_scale, other.
+Canonical factor names (use these exact names whenever they apply):
+{{ taxonomy_guide }}
+
+Return ONE JSON object: {"runs": [ExperimentRun, ...]} where each ExperimentRun is
+{"run_id": <the row_id of the table row, exactly>, "method_label": str, "table_id": str, "is_appendix": bool,
+ "metrics": {"<metric name>": float},
+ "factors": {"<factor_name>": {"factor_name": str, "category": str, "value": str,
+             "source_span": {"section_id": str, "locator": str, "quote": str, "is_appendix": bool, "source_type": "table"|"prose"|"appendix_table"|"appendix_prose"},
+             "is_table_explicit": bool, "is_context_factor": bool}}}
+
+Rules:
+1. One run per table row (including appendix tables; set is_appendix=true for them). Reuse the row_id as run_id.
+2. For EVERY run include ALL experimental factors that could influence the metric: those given in table columns
+   (is_table_explicit=true) AND those stated only in prose, footnotes, implementation details or the appendix
+   (is_table_explicit=false), e.g. training data size, epochs/steps, learning rate, number of candidates / selection budget,
+   decoding strategy, backbone / parameter count. Search all sections for conditions that apply to a method or to all methods.
+3. Include the target factor itself for each run; for it use exactly the treatment value "{{ claim.claimed_treatment_value }}" or control value "{{ claim.baseline_control_value }}" when the run belongs to that arm.
+4. Give the same factor the same value string whenever the conditions are the same (e.g. "100K" not "100,000"). If a factor applies equally to all methods, still list it for each run.
+5. Quote the supporting text in source_span.quote. Do not invent facts that are not in the paper.

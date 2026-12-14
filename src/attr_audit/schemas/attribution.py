@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from .paper import EvidenceSpan
+
+_CATS = {"inference_protocol", "eval_metric", "method_component", "hyperparam", "train_budget",
+         "data_scale", "model_scale", "other"}
 
 FactorCategory = Literal[
     "inference_protocol",
@@ -22,9 +25,19 @@ class FactorValue(BaseModel):
     factor_name: str
     category: FactorCategory = "other"
     value: str
-    source_span: EvidenceSpan
+    source_span: EvidenceSpan = Field(default_factory=EvidenceSpan)
     is_table_explicit: bool = True
     is_context_factor: bool = False
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def _val(cls, v):
+        return "" if v is None else str(v)
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def _cat(cls, v):
+        return v if v in _CATS else "other"
 
 
 class ExperimentRun(BaseModel):
@@ -35,6 +48,21 @@ class ExperimentRun(BaseModel):
     table_id: Optional[str] = None
     is_appendix: bool = False
     is_masked: bool = False
+
+    @field_validator("metrics", mode="before")
+    @classmethod
+    def _metrics(cls, v):
+        out = {}
+        for k, x in (v or {}).items():
+            try:
+                out[k] = float(x)
+            except (TypeError, ValueError):
+                continue
+        return out
+
+
+class ExtractedRunsPayload(BaseModel):
+    runs: list[ExperimentRun] = Field(default_factory=list)
 
 
 class ClaimSpec(BaseModel):

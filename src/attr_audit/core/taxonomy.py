@@ -22,6 +22,14 @@ class FactorTaxonomy:
         data = yaml.safe_load(p.read_text(encoding="utf-8"))
         return cls(data["categories"], data.get("aliases", {}))
 
+    def guide(self) -> str:
+        """Human/LLM-readable list of canonical factor names grouped by category and cost level."""
+        lines = []
+        for cat, spec in self.categories.items():
+            lines.append(f"- {cat} (cost level {spec['cost_level']}): " + ", ".join(spec.get("factors", [])))
+        lines.append("- other: any factor not listed (use a short snake_case name)")
+        return "\n".join(lines)
+
     def normalize_factor(self, name: str) -> str:
         key = name.strip().lower().replace(" ", "_").replace("-", "_")
         return self.aliases.get(key, key)

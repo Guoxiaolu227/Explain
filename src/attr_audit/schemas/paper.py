@@ -2,15 +2,27 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+
+_SOURCE_TYPES = {"table", "prose", "caption", "appendix_table", "appendix_prose"}
 
 
 class EvidenceSpan(BaseModel):
-    section_id: str
+    section_id: str = ""
     locator: str = ""
     quote: str = ""
     is_appendix: bool = False
     source_type: Literal["table", "prose", "caption", "appendix_table", "appendix_prose"] = "prose"
+
+    @field_validator("source_type", mode="before")
+    @classmethod
+    def _st(cls, v):
+        return v if v in _SOURCE_TYPES else "prose"
+
+    @field_validator("section_id", "locator", "quote", mode="before")
+    @classmethod
+    def _s(cls, v):
+        return "" if v is None else str(v)
 
 
 class TableRow(BaseModel):
