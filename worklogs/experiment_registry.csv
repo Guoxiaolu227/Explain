@@ -19,3 +19,7 @@ timestamp,run_id,dataset_name,is_sanity_dryrun,method_name,n_cases,defect_f1,tie
 2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B3-RAGStructured,10,1.0,0.0,0.4444,0.4286,4.2857,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
 2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B4-AblationBenchStyle,10,0.9333,0.3333,0.3478,0.2857,8.1429,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
 2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,AttrAudit,10,1.0,0.0,0.9,0.4286,7.0429,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T23:33:21,20261214_233321_deepseek_flash_real15,real_pilot.jsonl,True,B2-DirectLLM,15,0.8,0.3333,0.2,,12.0,SANITY_ONLY,"15 real claims across 12 full-length ICLR/arXiv PDFs (refs dropped, appendix preserved)"
+2026-12-14T23:33:21,20261214_233321_deepseek_flash_real15,real_pilot.jsonl,True,B3-RAGStructured,15,0.6667,0.4444,0.0,,3.0,SANITY_ONLY,"15 real claims across 12 full-length ICLR/arXiv PDFs (refs dropped, appendix preserved)"
+2026-12-14T23:33:21,20261214_233321_deepseek_flash_real15,real_pilot.jsonl,True,B4-AblationBenchStyle,15,0.6,0.8889,0.0526,,7.0,SANITY_ONLY,"15 real claims across 12 full-length ICLR/arXiv PDFs (refs dropped, appendix preserved)"
+2026-12-14T23:33:21,20261214_233321_deepseek_flash_real15,real_pilot.jsonl,True,AttrAudit,15,0.6667,0.6667,0.0822,,6.5,SANITY_ONLY,"15 real claims across 12 full-length ICLR/arXiv PDFs (refs dropped, appendix preserved)"
