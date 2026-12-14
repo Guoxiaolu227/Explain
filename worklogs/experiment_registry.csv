@@ -3,3 +3,19 @@ timestamp,run_id,dataset_name,is_sanity_dryrun,method_name,n_cases,defect_f1,tie
 2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,B5-OracleFactors-Rule,5,1.0,0.0,1.0,1.0,4.6333,SANITY_ONLY,mode=dry-run
 2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,AttrAudit-NoProse,5,0.8,0.0,0.8571,0.6667,6.45,SANITY_ONLY,mode=dry-run
 2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,AttrAudit-NoAppendix,5,0.8571,0.5,1.0,1.0,4.6333,SANITY_ONLY,mode=dry-run
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,B1-TableDiff,5,0.6667,0.5,0.8571,0.0,0.0,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,B5-OracleFactors-Rule,5,1.0,0.0,1.0,1.0,4.6333,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,AttrAudit-NoProse,5,0.8,0.0,0.8571,0.6667,6.45,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,AttrAudit-NoAppendix,5,0.8571,0.5,1.0,1.0,4.6333,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,B2-DirectLLM,5,1.0,0.0,0.75,0.6667,3.0,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,B3-RAGStructured,5,1.0,0.0,0.75,0.6667,6.0,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,B4-AblationBenchStyle,5,0.8571,0.5,0.4,0.3333,2.6667,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:13:07,20261214_211307_deepseek_flash_seed5,seed_cases.jsonl,True,AttrAudit,5,1.0,0.0,1.0,0.6667,4.6333,SANITY_ONLY,live preliminary run on 5 idea.txt seed cases
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B1-TableDiff,10,0.5,0.6667,0.7143,0.0,0.0,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B5-OracleFactors-Rule,10,1.0,0.0,1.0,1.0,5.4714,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,AttrAudit-NoProse,10,0.6,0.0,0.7143,0.4286,7.0333,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,AttrAudit-NoAppendix,10,0.875,0.6667,1.0,1.0,5.4714,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B2-DirectLLM,10,1.0,0.0,0.4762,0.4286,6.7143,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B3-RAGStructured,10,1.0,0.0,0.4444,0.4286,4.2857,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,B4-AblationBenchStyle,10,0.9333,0.3333,0.3478,0.2857,8.1429,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
+2026-12-14T21:17:11,20261214_211711_deepseek_flash_stress10,stress_10.jsonl,True,AttrAudit,10,1.0,0.0,0.9,0.4286,7.0429,SANITY_ONLY,"live preliminary stress test (n=10, synthetic)"
