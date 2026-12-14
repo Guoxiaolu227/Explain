@@ -1,0 +1,9 @@
+default:
+  provider: openai_compatible
+  model: gpt-4.1          # override with ATTR_AUDIT_MODEL
+  temperature: 0.0
+  max_retries: 3
+  cache_dir: .cache/llm   # override with ATTR_AUDIT_CACHE_DIR
+mock:
+  provider: mock
+  model: mock

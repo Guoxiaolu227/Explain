@@ -1,0 +1,5 @@
+# Phase 0 Kill-Switch thresholds (see docs/01_execution_plan.md section 3.6)
+min_pilot_size: 45
+table_diff_max_solve_rate: 0.65     # if B1-TableDiff defect F1 / solve rate exceeds this -> redesign data
+direct_llm_max_f1: 0.75             # if B2-DirectLLM defect F1 exceeds this ...
+direct_llm_min_tier2_far: 0.15      # ... AND its Tier-2 false-alarm rate is below this -> STOP method paper

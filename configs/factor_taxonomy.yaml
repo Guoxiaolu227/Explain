@@ -1,0 +1,46 @@
+# Canonical experimental-factor ontology for AttrAudit.
+# cost_level: 1 = no retraining (protocol/eval change), 2 = single retrain/rerun, 3 = large-scale retrain / new data / new model
+categories:
+  inference_protocol:
+    cost_level: 1
+    cost_weight: 1.0
+    factors: [selection_budget, best_of_n, decoding_strategy, prompt_template, test_time_compute]
+  eval_metric:
+    cost_level: 1
+    cost_weight: 1.0
+    factors: [metric_definition, eval_split, eval_protocol]
+  method_component:
+    cost_level: 2
+    cost_weight: 3.0
+    factors: [attention_module, mbert, loss_function, architecture_module, regularization]
+  hyperparam:
+    cost_level: 2
+    cost_weight: 3.0
+    factors: [learning_rate, batch_size, training_setting, seed_protocol]
+  train_budget:
+    cost_level: 2
+    cost_weight: 3.0
+    factors: [train_epochs, train_steps, compute_budget]
+  data_scale:
+    cost_level: 3
+    cost_weight: 8.0
+    factors: [train_data_size, pretrain_corpus, data_augmentation]
+  model_scale:
+    cost_level: 3
+    cost_weight: 8.0
+    factors: [param_count, backbone_model]
+
+# Free-form aliases -> canonical factor name
+aliases:
+  epochs: train_epochs
+  num_epochs: train_epochs
+  training_epochs: train_epochs
+  data_size: train_data_size
+  training_data: train_data_size
+  train_data: train_data_size
+  best_of: best_of_n
+  num_candidates: selection_budget
+  candidate_budget: selection_budget
+  attention: attention_module
+  attn: attention_module
+  setting: training_setting
