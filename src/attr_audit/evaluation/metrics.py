@@ -38,7 +38,7 @@ def evaluate_predictions(instances: list[BenchmarkInstance], verdicts: list[Audi
     out["tier2_false_alarm_rate"] = d["false_alarm_rate"]  # FAR over all gold-non-confounded cases
 
     ctp = cfp = cfn = 0
-    valid = n_conf = n_exp = 0
+    valid = n_conf = n_exp = n_conf_gm = 0
     cost_sum, cost_n = 0.0, 0
     oracle_n = oracle_ok = 0
     for inst, v in pairs:
@@ -59,6 +59,7 @@ def evaluate_predictions(instances: list[BenchmarkInstance], verdicts: list[Audi
             cfp += len(pred - gold)
             cfn += len(gold - pred)
             n_conf += 1
+            n_conf_gm += 1 if inst.gold_factor_matrix is not None else 0
             n_exp += len(v.minimal_experiments)
             if v.status == "CONFOUNDED":
                 cost_sum += v.estimated_total_cost_score
@@ -72,7 +73,7 @@ def evaluate_predictions(instances: list[BenchmarkInstance], verdicts: list[Audi
     cp, cr, cf = _prf(ctp, cfp, cfn)
     out.update({
         "confounder_precision": cp, "confounder_recall": cr, "confounder_f1": cf,
-        "discriminative_validity_rate": round(valid / n_conf, 4) if n_conf else None,
+        "discriminative_validity_rate": round(valid / n_conf_gm, 4) if n_conf_gm else None,
         "mean_experiment_count": round(n_exp / n_conf, 4) if n_conf else None,
         "mean_cost_score": round(cost_sum / cost_n, 4) if cost_n else 0.0,
         "tier3_oracle_alignment_rate": round(oracle_ok / oracle_n, 4) if oracle_n else None,

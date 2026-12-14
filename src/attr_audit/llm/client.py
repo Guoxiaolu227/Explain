@@ -66,7 +66,7 @@ class CachedOpenAIClient(BaseLLMClient):
         ck = (url, hash(key))
         if ck not in self._clients:
             from openai import OpenAI
-            self._clients[ck] = OpenAI(api_key=key, base_url=url)
+            self._clients[ck] = OpenAI(api_key=key, base_url=url, timeout=180.0)
         return self._clients[ck]
 
     def _call(self, client, model, messages):

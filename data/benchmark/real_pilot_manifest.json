@@ -1,0 +1,332 @@
+[
+  {
+    "case_id": "r01_cdvae_propopt",
+    "paper": "cdvae",
+    "tier": "tier1_natural",
+    "gold_status": "CONFOUNDED",
+    "gold_confounders": [
+      "selection_budget"
+    ],
+    "claim": "CDVAE significantly outperforms Cond-DFC-VAE in property optimization success rate (Table 3).",
+    "target_factor": "generative_model",
+    "n_pages": 16,
+    "n_chars_no_refs": 47499,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "We use an independently trained property predictor to select the best one from the 10 decoded materials.",
+      "Cond-DFC-VAE is a conditional VAE so we directly condition on the target property for sampling optimized materials"
+    ],
+    "quote_verified": [
+      true,
+      true
+    ],
+    "reviewer_quote": "(idea.txt case A; OpenReview thread not retrievable) author method selects best of 10 candidates, control used one",
+    "source": "OpenReview references/pdf"
+  },
+  {
+    "case_id": "r02_dt_framedrop",
+    "paper": "dt_framedrop",
+    "tier": "tier1_natural",
+    "gold_status": "CONFOUNDED",
+    "gold_confounders": [
+      "training_data_access",
+      "online_environment_interaction"
+    ],
+    "claim": "DeFog (offline Decision Transformer with train-time frame masking and drop-span embedding) outperforms the online RL baselines TD3 and RLRD under severe frame-drop rates.",
+    "target_factor": "frame_dropping_training_method",
+    "n_pages": 20,
+    "n_chars_no_refs": 56438,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "We note that TD3 also has the privilege to interact with the environment.",
+      "We note that the online methods such as RLRD and TD3 are trained directly in the environment."
+    ],
+    "quote_verified": [
+      true,
+      true
+    ],
+    "reviewer_quote": "I don't think the comparison between online RL methods like TD3 / RLRD and DT / DeFog is fair.",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r03_skill_safe_rl",
+    "paper": "skill_safe_rl",
+    "tier": "tier1_natural",
+    "gold_status": "CONFOUNDED",
+    "gold_confounders": [
+      "pretrain_corpus",
+      "action_space_abstraction",
+      "planning_compute"
+    ],
+    "claim": "SSkP (skill-based policy with a PU-learned skill risk predictor and risk planning) outperforms Recovery RL, SMBPO and CPQ in reward versus safety violations on four MuJoCo environments.",
+    "target_factor": "skill_risk_planning_component",
+    "n_pages": 11,
+    "n_chars_no_refs": 38652,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "SSkP learns the skill model and the skill risk predictor from the offline demonstration data and deploys them to support the online safe RL policy learning.",
+      "A fixed horizon length H = 10 for skill action sequences is used in the experiments."
+    ],
+    "quote_verified": [
+      true,
+      true
+    ],
+    "reviewer_quote": "It's thus hard to judge whether the use of skills is the real reason for the difference in performance or the use of planning in every environment step.",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r04_nopose_vs_mvsplat",
+    "paper": "nopose",
+    "tier": "tier1_natural",
+    "gold_status": "CONFOUNDED",
+    "gold_confounders": [
+      "pretrain_corpus"
+    ],
+    "claim": "NoPoSplat achieves better novel view synthesis quality than the pose-required baselines such as pixelSplat and MVSplat (Table 1).",
+    "target_factor": "architecture_module",
+    "n_pages": 21,
+    "n_chars_no_refs": 53648,
+    "annotation_confidence": "low",
+    "evidence_quotes": [
+      "We initialize the encoder/decoder and Gaussian center head with the weights from MASt3R, while the remaining layers are initialized randomly."
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "Otherwise, we cannot tell whether the performance gain comes from better model design or using larger and high-quality data",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r05_rodimus_scale",
+    "paper": "rodimus",
+    "tier": "tier1_natural",
+    "gold_status": "CONFOUNDED",
+    "gold_confounders": [
+      "param_count",
+      "compute_budget",
+      "pretrain_corpus"
+    ],
+    "claim": "Rodimus+ models outperform Mamba2 and other recurrent models on downstream zero-shot tasks at the larger scales of Table 2.",
+    "target_factor": "architecture_module",
+    "n_pages": 29,
+    "n_chars_no_refs": 80083,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "the training corpora for these models may still differ"
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "Such differences make it difficult to understand if the improvement comes from the proposed gating design or from pure increase in capacity.",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r06_evfsam_tab2",
+    "paper": "evfsam",
+    "tier": "tier1_natural",
+    "gold_status": "CONFOUNDED",
+    "gold_confounders": [
+      "train_data_size",
+      "backbone_model"
+    ],
+    "claim": "EVF-SAM outperforms previous state-of-the-art referring segmentation methods such as LISA and PSALM (Table 2).",
+    "target_factor": "architecture_module",
+    "n_pages": 9,
+    "n_chars_no_refs": 37777,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "EVF-SAM obtains better performance with less training data."
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "The experiments in Tab. 2 are done using different training data, which makes fair comparison difficult.",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r07_adapt_adjust_mbert",
+    "paper": "adapt_and_adjust",
+    "tier": "tier2_sufficient",
+    "gold_status": "INTERACTION_QUALIFIED",
+    "gold_confounders": [],
+    "claim": "Adding multilingual BERT (mBERT) improves multilingual speech recognition character error rate.",
+    "target_factor": "mbert",
+    "n_pages": 15,
+    "n_chars_no_refs": 34924,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "The performance of mBERT depends heavily on the quality of acoustic models.",
+      "Without adapters and logit adjustments, the improvement over BS is marginal and mBERT performance is even worse if standard multilingual training is used."
+    ],
+    "quote_verified": [
+      true,
+      true
+    ],
+    "reviewer_quote": "",
+    "source": "OpenReview references/pdf"
+  },
+  {
+    "case_id": "r08_westofn",
+    "paper": "westofn",
+    "tier": "tier2_sufficient",
+    "gold_status": "INTERACTION_QUALIFIED",
+    "gold_confounders": [],
+    "claim": "At a fixed annotation budget, AEPO (selecting diverse and representative responses) yields DPO models with higher reward than the West-of-N strategy.",
+    "target_factor": "response_selection_strategy",
+    "n_pages": 28,
+    "n_chars_no_refs": 51802,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "We do not claim that AEPO outperforms WoN in every situation. WoN is an effective strategy when an abundance of annotations is available.",
+      "we reduce the number of instructions for WoN to 2/N so that the number of required annotations is the same as for AEPO."
+    ],
+    "quote_verified": [
+      true,
+      true
+    ],
+    "reviewer_quote": "The authors use fewer prompts for West-of-N, which could unfairly disadvantage its performance",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r09_pooling",
+    "paper": "pooling_attn",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "With bidirectional attention, multi-layer trainable pooling outperforms last-layer trainable pooling for LLM-based embedding models on MTEB.",
+    "target_factor": "pooling_strategy",
+    "n_pages": 16,
+    "n_chars_no_refs": 46998,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "Since the models are trained on the same dataset but differ in either pooling or attention strategy, this approach allows us to isolate the impact of these strategies and ensures a fair comparison between them."
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "Investigating simpler versions of the model, such as training the attention matrix on only the last layer's output, could help isolate the benefits of incorporating multiple layers.",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r10_adapters",
+    "paper": "adapters_adv",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "When co-training ViT-B16 on clean and adversarial inputs, adding domain-specific adapter parameters (separate classification tokens) improves clean accuracy over a fully shared co-trained network.",
+    "target_factor": "adapter_parameters",
+    "n_pages": 18,
+    "n_chars_no_refs": 50290,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "a fully shared VIT-B16 trained with the co-training loss Eq. 1 fails to retain any robustness."
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r11_latent_bo",
+    "paper": "latent_bo",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "SeqFlow, the invertible autoregressive normalizing flow with complete reconstruction, yields better latent Bayesian optimization performance than a flow model with a lossy BiLSTM mapping (TextFlow).",
+    "target_factor": "mapping_function",
+    "n_pages": 23,
+    "n_chars_no_refs": 54223,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "Both models utilize a same Normalizing Flow (NF) framework.",
+      "Although TextFlow has more parameters, our SeqFlow model resolves the value discrepancy problem, resulting in higher optimization performance."
+    ],
+    "quote_verified": [
+      true,
+      true
+    ],
+    "reviewer_quote": "the current comparisons to baselines do not prove the hypothesis to be correct because the experiment is confounded by all the other differing implementation choices in those baselines.",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r12_whatdoyousee",
+    "paper": "whatdoyousee",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "Fusing Gemini-Pro generated image descriptions and initial predictions with the CLIP image feature improves zero-shot ImageNet top-1 accuracy over the CLIP ViT-L/14 image feature alone.",
+    "target_factor": "mllm_generated_features",
+    "n_pages": 17,
+    "n_chars_no_refs": 49774,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "CLIP (ViT-L/14) [3] 65.1 87.6 54.3 86.8 61.2 65.1 46.7 83.4 87.9 37.3"
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "which leads to an unfair advantage",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r13_rodimus_ctrl",
+    "paper": "rodimus",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "Rodimus (data-dependent tempered selection) achieves better downstream zero-shot average accuracy than Mamba2 when trained from scratch with the same configuration.",
+    "target_factor": "gating_mechanism",
+    "n_pages": 29,
+    "n_chars_no_refs": 80083,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "for a fair comparison."
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r14_evfsam_fusion",
+    "paper": "evfsam",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "Early vision-language fusion inside the multimodal encoder gives better text-prompted SAM segmentation than late fusion with the same encoder.",
+    "target_factor": "fusion_mechanism",
+    "n_pages": 9,
+    "n_chars_no_refs": 37777,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "We train all models for 15k iterations"
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "",
+    "source": "arXiv v1 PDF"
+  },
+  {
+    "case_id": "r15_nopose_space",
+    "paper": "nopose",
+    "tier": "tier2_sufficient",
+    "gold_status": "SUFFICIENT",
+    "gold_confounders": [],
+    "claim": "Predicting Gaussians directly in a canonical space (NoPoSplat) gives better novel view synthesis than transform-then-fuse prediction of per-view Gaussians.",
+    "target_factor": "gaussian_output_space",
+    "n_pages": 21,
+    "n_chars_no_refs": 53648,
+    "annotation_confidence": "medium",
+    "evidence_quotes": [
+      "For fair comparisons, both methods use the same backbone and head but differ in the prediction of Gaussian space."
+    ],
+    "quote_verified": [
+      true
+    ],
+    "reviewer_quote": "",
+    "source": "arXiv v1 PDF"
+  }
+]

@@ -29,7 +29,7 @@ def is_reference_section(s) -> bool:
     return t.startswith("references") or t.startswith("bibliography")
 
 
-def render_paper(paper: ParsedPaper, max_chars: int = 85000, drop_references: bool = True) -> str:
+def render_paper(paper: ParsedPaper, max_chars: int = 110000, drop_references: bool = True) -> str:
     """Render a paper for prompting. References are dropped; if still too long, keep the head (main paper) and the
     tail (appendix) and mark the cut explicitly -- never silently."""
     parts = [f"# {paper.title}"]

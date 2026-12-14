@@ -15,6 +15,20 @@ from attr_audit.schemas import (AuditVerdict, ControlProposal, ExperimentRun, Ex
 from conftest import ROOT
 
 
+def test_pdf_parser_keeps_appendix_after_references():
+    from attr_audit.ingestion.pdf_parser import parse_text
+    from attr_audit.llm.render import render_paper
+    text = ("Title\nABSTRACT\nWe study X.\n1\nINTRODUCTION\nIntro text.\n2\nMETHOD\nMethod text.\n"
+            "REFERENCES\nSmith, J. A paper. 2020.\nDoe, A. Another. 2021.\n13\n"
+            "A\nMORE EXPERIMENTAL ANALYSIS\nTextFlow baseline row.\nB\nSECOND APPENDIX\nMore text.\n")
+    p = parse_text(text, 5, "t")
+    out = render_paper(p)
+    assert "Smith, J. A paper" not in out and "Doe, A." not in out
+    assert "TextFlow baseline row" in out and "More text" in out
+    assert any(s.is_appendix and "MORE EXPERIMENTAL" in s.title for s in p.sections)
+    assert not any(s.is_appendix for s in p.sections if "INTRODUCTION" in s.title)
+
+
 def test_resolve_deepseek(monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "k-test")
     monkeypatch.delenv("DEEPSEEK_BASE_URL", raising=False)

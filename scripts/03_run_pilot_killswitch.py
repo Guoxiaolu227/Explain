@@ -72,9 +72,10 @@ def main(dataset: Path = typer.Option(REPO_ROOT / "data" / "seed_cases" / "seed_
     verdicts, summaries, errors = {}, {}, {}
     for m in methods:
         vs = []
-        for i in instances:
+        for idx, i in enumerate(instances, 1):
             try:
                 vs.append(m.run(i))
+                print(f"[{m.name}] {idx}/{len(instances)} {i.case_id} gold={i.gold_status[:5]} -> {vs[-1].status[:5]}", flush=True)
             except Exception as e:  # keep going, but record loudly; failed cases are excluded for that method
                 errors.setdefault(m.name, {})[i.case_id] = f"{type(e).__name__}: {str(e)[:300]}"
                 typer.echo(f"[ERROR] {m.name} {i.case_id}: {type(e).__name__}: {str(e)[:200]}", err=True)
