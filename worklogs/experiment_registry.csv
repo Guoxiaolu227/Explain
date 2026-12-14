@@ -1,0 +1,5 @@
+timestamp,run_id,dataset_name,is_sanity_dryrun,method_name,n_cases,defect_f1,tier2_far,confounder_f1,discriminative_validity,mean_cost_score,killswitch_status,notes
+2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,B1-TableDiff,5,0.6667,0.5,0.8571,0.0,0.0,SANITY_ONLY,mode=dry-run
+2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,B5-OracleFactors-Rule,5,1.0,0.0,1.0,1.0,4.6333,SANITY_ONLY,mode=dry-run
+2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,AttrAudit-NoProse,5,0.8,0.0,0.8571,0.6667,6.45,SANITY_ONLY,mode=dry-run
+2026-12-14T20:53:26,20261214_205326_seed_sanity_check,seed_cases.jsonl,True,AttrAudit-NoAppendix,5,0.8571,0.5,1.0,1.0,4.6333,SANITY_ONLY,mode=dry-run
