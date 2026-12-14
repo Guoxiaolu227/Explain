@@ -9,3 +9,9 @@ runs/
 *.egg-info/
 dist/
 build/
+data/processed/
+*.pdf
+*.parquet
+*.tar.gz
+.DS_Store
+Thumbs.db
