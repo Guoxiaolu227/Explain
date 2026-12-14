@@ -63,6 +63,7 @@ class ExperimentRun(BaseModel):
 
 class ExtractedRunsPayload(BaseModel):
     runs: list[ExperimentRun] = Field(default_factory=list)
+    author_discusses_interaction: bool = False
 
 
 class ClaimSpec(BaseModel):

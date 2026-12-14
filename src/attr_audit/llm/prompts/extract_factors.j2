@@ -11,7 +11,7 @@ Author claim under audit:
 Canonical factor names (use these exact names whenever they apply):
 {{ taxonomy_guide }}
 
-Return ONE JSON object: {"runs": [ExperimentRun, ...]} where each ExperimentRun is
+Return ONE JSON object: {"runs": [ExperimentRun, ...], "author_discusses_interaction": bool} where each ExperimentRun is
 {"run_id": <the row_id of the table row, exactly>, "method_label": str, "table_id": str, "is_appendix": bool,
  "metrics": {"<metric name>": float},
  "factors": {"<factor_name>": {"factor_name": str, "category": str, "value": str,
@@ -19,7 +19,8 @@ Return ONE JSON object: {"runs": [ExperimentRun, ...]} where each ExperimentRun 
              "is_table_explicit": bool, "is_context_factor": bool}}}
 
 Rules:
-1. One run per table row (including appendix tables; set is_appendix=true for them). Reuse the row_id as run_id.
+1. Extract the runs directly relevant to the claim: when the paper has structured table rows, one run per row (reuse the row_id as run_id, include appendix tables with is_appendix=true). When the paper is plain text (tables embedded in the text), extract only the experimental runs that test the target factor or its possible confounders: the main comparison, related ablations and any controlled comparison in the main text or appendix (typically 2-12 runs); give each a short descriptive run_id (e.g. "Table2_Ours", "AppendixB_Baseline_matched"), set is_appendix accordingly, and omit unrelated experiments.
+1b. Set author_discusses_interaction=true ONLY if the paper explicitly says that the target factor's effect changes direction or depends on the setting; otherwise false.
 2. For EVERY run include ALL experimental factors that could influence the metric: those given in table columns
    (is_table_explicit=true) AND those stated only in prose, footnotes, implementation details or the appendix
    (is_table_explicit=false), e.g. training data size, epochs/steps, learning rate, number of candidates / selection budget,

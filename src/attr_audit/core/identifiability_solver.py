@@ -31,7 +31,7 @@ class IdentifiabilitySolver:
         out: dict[str, str] = {}
         for name, fv in run.factors.items():
             if include_prose or fv.is_table_explicit:
-                out[self.tax.normalize_factor(name)] = norm_value(fv.value)
+                out[self.tax.normalize_factor(name)] = self.tax.canonical_value(name, fv.value)
         return out
 
     def _diff(self, a: dict[str, str], b: dict[str, str], target: str) -> list[str]:
@@ -55,8 +55,8 @@ class IdentifiabilitySolver:
     ) -> AuditVerdict:
         claim = matrix.claim
         target = self.tax.normalize_factor(claim.target_factor)
-        t_val = norm_value(claim.claimed_treatment_value)
-        c_val = norm_value(claim.baseline_control_value)
+        t_val = self.tax.canonical_value(target, claim.claimed_treatment_value)
+        c_val = self.tax.canonical_value(target, claim.baseline_control_value)
 
         active = [r for r in matrix.runs if not r.is_masked and (include_appendix or not r.is_appendix)]
         views = {r.run_id: self._view(r, include_prose_factors) for r in active}

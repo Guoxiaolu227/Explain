@@ -24,10 +24,23 @@ def render_table(t) -> str:
     return "\n".join(lines)
 
 
-def render_paper(paper: ParsedPaper) -> str:
+def is_reference_section(s) -> bool:
+    t = s.title.strip().lower()
+    return t.startswith("references") or t.startswith("bibliography")
+
+
+def render_paper(paper: ParsedPaper, max_chars: int = 85000, drop_references: bool = True) -> str:
+    """Render a paper for prompting. References are dropped; if still too long, keep the head (main paper) and the
+    tail (appendix) and mark the cut explicitly -- never silently."""
     parts = [f"# {paper.title}"]
     for s in paper.sections:
+        if drop_references and is_reference_section(s):
+            continue
         parts.append(f"## [{s.section_id}]{' (APPENDIX)' if s.is_appendix else ''} {s.title}\n{s.text}")
     for t in paper.tables:
         parts.append(render_table(t))
-    return "\n\n".join(parts)
+    text = "\n\n".join(parts)
+    if len(text) > max_chars:
+        head, tail = int(max_chars * 0.65), int(max_chars * 0.35)
+        text = text[:head] + "\n\n[...MIDDLE OF PAPER TRUNCATED FOR LENGTH...]\n\n" + text[-tail:]
+    return text

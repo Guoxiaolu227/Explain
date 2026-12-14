@@ -33,6 +33,8 @@ def mine_candidates(reground_path: str | Path) -> dict:
     for venue, pmap in data.items():
         for pid, items in pmap.items():
             papers += 1
+            if isinstance(items, dict):  # real schema: paper -> {review_hash: {review, rebuttal, aligned}}
+                items = list(items.values())
             for i, it in enumerate(items):
                 review, rebuttal = it.get("review", ""), it.get("rebuttal", "")
                 hits = [k for k, p in PATTERNS.items() if p.search(review)]

@@ -24,13 +24,15 @@ class AttrAuditPipeline:
     def extract(self, paper: ParsedPaper, claim) -> FactorConditionMatrix:
         if self.llm is None:
             raise RuntimeError("Stage-1 extraction needs an LLM client; pass a pre-extracted matrix instead.")
-        prompt = render_prompt("extract_factors.j2", paper_text=render_paper(paper), claim=claim,
+        claim_in = claim.model_copy(update={"author_discusses_interaction": False})  # never leak gold into Stage 1
+        prompt = render_prompt("extract_factors.j2", paper_text=render_paper(paper), claim=claim_in,
                                taxonomy_guide=self.tax.guide())
         payload, _ = self.llm.complete_json(
             prompt, "You are a precise extractor of experimental conditions. Output JSON only.",
             self.model, ExtractedRunsPayload,
         )
-        matrix = FactorConditionMatrix(paper_id=paper.paper_id, claim=claim, runs=payload.runs)
+        claim_out = claim_in.model_copy(update={"author_discusses_interaction": payload.author_discusses_interaction})
+        matrix = FactorConditionMatrix(paper_id=paper.paper_id, claim=claim_out, runs=payload.runs)
         return align_matrix(matrix, self.tax)
 
     def run(self, case_id: str, paper: ParsedPaper | None = None, claim=None,

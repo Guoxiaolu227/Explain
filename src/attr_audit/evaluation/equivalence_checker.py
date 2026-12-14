@@ -32,20 +32,22 @@ def is_discriminative_proposal(proposal: ControlProposal, matrix: FactorConditio
     `interventions` / `resulting_factors` are overlaid on top (fair to proposals that give only deltas)."""
     claim = matrix.claim
     target = taxonomy.normalize_factor(claim.target_factor)
-    t_val, c_val = norm_value(claim.claimed_treatment_value), norm_value(claim.baseline_control_value)
+    t_val = taxonomy.canonical_value(target, claim.claimed_treatment_value)
+    c_val = taxonomy.canonical_value(target, claim.baseline_control_value)
 
     new: dict[str, str] = {}
     base = next((r for r in matrix.runs if r.run_id == proposal.base_run_id and not r.is_masked), None)
     if base is not None:
-        new = {taxonomy.normalize_factor(n): norm_value(fv.value) for n, fv in base.factors.items()}
+        new = {taxonomy.normalize_factor(n): taxonomy.canonical_value(n, fv.value) for n, fv in base.factors.items()}
     for src in (proposal.interventions, proposal.resulting_factors):
         for k, v in src.items():
             nk = taxonomy.normalize_factor(k)
             if v == ABSENT:
                 new.pop(nk, None)
             else:
-                new[nk] = norm_value(v)
-    new_t = norm_value(proposal.target_factor_value) if proposal.target_factor_value else new.get(target)
+                new[nk] = taxonomy.canonical_value(nk, v)
+    new_t = (taxonomy.canonical_value(target, proposal.target_factor_value)
+             if proposal.target_factor_value else new.get(target))
     if proposal.resulting_factors.get(claim.target_factor) or proposal.resulting_factors.get(target):
         new_t = new.get(target)
     if new_t is None:
@@ -63,15 +65,15 @@ def is_discriminative_proposal(proposal: ControlProposal, matrix: FactorConditio
         po = next((r for r in matrix.runs if r.run_id == claim.primary_ours_run_id), None)
         pb = next((r for r in matrix.runs if r.run_id == claim.primary_baseline_run_id), None)
         if po is not None and pb is not None:
-            ov = {taxonomy.normalize_factor(n): norm_value(fv.value) for n, fv in po.factors.items()}
-            bv = {taxonomy.normalize_factor(n): norm_value(fv.value) for n, fv in pb.factors.items()}
+            ov = {taxonomy.normalize_factor(n): taxonomy.canonical_value(n, fv.value) for n, fv in po.factors.items()}
+            bv = {taxonomy.normalize_factor(n): taxonomy.canonical_value(n, fv.value) for n, fv in pb.factors.items()}
             resolved = {k for k in (set(ov) | set(bv)) - {target} if ov.get(k) != bv.get(k)} - gold
 
     best: list[str] | None = None
     for r in matrix.runs:
         if r.is_masked:
             continue
-        rv = {taxonomy.normalize_factor(n): norm_value(fv.value) for n, fv in r.factors.items()}
+        rv = {taxonomy.normalize_factor(n): taxonomy.canonical_value(n, fv.value) for n, fv in r.factors.items()}
         if {new_t, rv.get(target)} != {t_val, c_val}:
             continue
         diff = sorted(k for k in (set(new) | set(rv)) - {target} if not _veq(new.get(k), rv.get(k), lenient))

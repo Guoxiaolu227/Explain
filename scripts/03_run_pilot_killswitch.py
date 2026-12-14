@@ -48,12 +48,19 @@ def main(dataset: Path = typer.Option(REPO_ROOT / "data" / "seed_cases" / "seed_
     thresholds = yaml.safe_load((REPO_ROOT / "configs" / "pilot_experiment.yaml").read_text(encoding="utf-8"))
     instances = load_instances(dataset)
 
-    methods = [
-        TableDiffBaseline(tax),
-        OracleFactorRuleBaseline(tax),
-        OracleFactorRuleBaseline(tax, include_prose_factors=False, name="AttrAudit-NoProse"),
-        OracleFactorRuleBaseline(tax, include_appendix=False, name="AttrAudit-NoAppendix"),
-    ]
+    methods = []
+    if any(i.paper.tables for i in instances):
+        methods.append(TableDiffBaseline(tax))
+    else:
+        typer.echo("[skip] B1-TableDiff: no structured tables in this dataset (PDF text only).")
+    if all(i.gold_factor_matrix is not None for i in instances):
+        methods += [
+            OracleFactorRuleBaseline(tax),
+            OracleFactorRuleBaseline(tax, include_prose_factors=False, name="AttrAudit-NoProse"),
+            OracleFactorRuleBaseline(tax, include_appendix=False, name="AttrAudit-NoAppendix"),
+        ]
+    else:
+        typer.echo("[skip] B5/NoProse/NoAppendix: some instances have no gold factor matrix.")
     llm = pipe = None
     if mode == "live":
         from attr_audit.llm.client import CachedOpenAIClient

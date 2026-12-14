@@ -14,7 +14,7 @@ def test_toy_prefers_cheaper_ours_downgrade_and_is_valid(tax, cases):
     v = IdentifiabilitySolver(tax).audit(inst.gold_factor_matrix, "c1")
     top = v.minimal_experiments[0]
     assert top.proposal_id == "P2_ours_to_base"
-    assert top.cost_score == round(0.9 * 8 + 0.9 * 3, 4)
+    assert top.cost_score == 6.0 and top.cost_level == 2
     ok, rem = is_discriminative_proposal(top, inst.gold_factor_matrix, inst.gold_confounders, tax)
     assert ok and rem == []
 
