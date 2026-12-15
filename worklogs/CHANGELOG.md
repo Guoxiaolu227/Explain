@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-15
+- 复核发现"开卷划重点"设定使强 LLM 近满分；新增验证：盲审（`scripts/06_verify_blind_audit.py`：12 篇真实 PDF，Hit@3=5/6、Hit@1=1/6、弃权 0/6）与跨论文基线协议供给扫描（`scripts/07_verify_cross_paper_supply.py`：强命中约 0.25%）。结论与建议见 `2026-12-15_verify_blind_and_crosspaper.md`。
+
 ## 2026-12-14
 - 初始化仓库：docs（调研/方案/标注规范）、configs、`src/attr_audit` 全部模块、5 个种子案例、4 个 CLI、25 个测试。
 - 离线 dry-run 记录于 `experiment_registry.csv`（n=5，sanity only）。
