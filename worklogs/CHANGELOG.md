@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-16
+- 撰写总实验报告 `docs/03_final_experiment_report.md`（按组会口吻整理想法思路、四类数据来源、五轮实验与盲审/跨论文验证设计、全量量化与逐例分析结果、局限与止损建议），同步更新 `README.md` 并推送 GitHub。
+
 ## 2026-12-15
 - 复核发现"开卷划重点"设定使强 LLM 近满分；新增验证：盲审（`scripts/06_verify_blind_audit.py`：12 篇真实 PDF，Hit@3=5/6、Hit@1=1/6、弃权 0/6）与跨论文基线协议供给扫描（`scripts/07_verify_cross_paper_supply.py`：强命中约 0.25%）。结论与建议见 `2026-12-15_verify_blind_and_crosspaper.md`。
 
